@@ -21,6 +21,3 @@ npm-debug.log*
 .DS_Store
 *.sw?
 .env
-
-# Notas de trabajo locales (no se publican)
-docs/hoja-de-ruta.md
