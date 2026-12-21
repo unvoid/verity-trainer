@@ -9,7 +9,10 @@ A practice tool for the symbol swaps of **Verity**, the fourth encounter of the 
 
 **Live:** https://veritytrainer.vercel.app/
 
-![Verity Trainer: inside room callouts, dissection room statues and knight symbols](docs/images/screenshot.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark-en.jpg">
+  <img alt="Verity Trainer: inside room callouts, dissection room statues and knight symbols" src="docs/images/screenshot-light-en.jpg">
+</picture>
 
 ## Features
 

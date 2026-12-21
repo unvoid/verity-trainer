@@ -9,7 +9,10 @@ Herramienta para practicar los intercambios de símbolos de **Verity**, el cuart
 
 **Web:** https://veritytrainer.vercel.app/
 
-![Verity Trainer: callouts de la sala interior, estatuas de la sala de disección y símbolos de los caballeros](docs/images/screenshot.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark-es.jpg">
+  <img alt="Verity Trainer: callouts de la sala interior, estatuas de la sala de disección y símbolos de los caballeros" src="docs/images/screenshot-light-es.jpg">
+</picture>
 
 ## Funcionalidades
 
