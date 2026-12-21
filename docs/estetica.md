@@ -24,6 +24,8 @@ Lo que tomamos de ella:
 - Símbolos 2D: siluetas casi negras con un núcleo de brasa cobre en el centro.
 - Formas 3D: sólidos granate mate, con volumen marcado solo por la luz.
 
+Para el tema oscuro, la misma sala en penumbra, también de Christian Chojnacki: [imagen en ArtStation](https://cdna.artstation.com/p/assets/images/images/076/967/522/large/christian-chojnacki-cchojnacki-finalshape-raid-22-a.jpg?1718233217). Solo como inspiración.
+
 ## Paleta
 
 Extraída de una captura real de la sala de Verity (colores dominantes de la escena). Definida en [`src/lib/theme/tokens.css`](../src/lib/theme/tokens.css).
@@ -75,13 +77,13 @@ Los componentes nunca usan la paleta base ni colores sueltos: solo los tokens se
 
   La escena (capas 2 a 4) va algo atenuada (`--scene-opacity`, 0,8).
 - **Tema claro por defecto**, como el juego (`data-theme` en `<html>`; los tokens del oscuro cuelgan de `:root[data-theme='dark']`). No se mira la configuración del sistema: solo cambia si el jugador pulsa el icono de luna / sol de la cabecera (`ThemeToggle`), y la elección se guarda. `index.html` aplica el tema guardado antes de pintar, sin destello claro. Lógica en `stores/theme.ts`.
-- **El oscuro: la misma sala en penumbra** (referencia en "Pendiente"; paleta `--palette-night`, `plum`, `wine`, `violet`, `beam`, `beam-mid`, `ember-light`). Casi negro con tinte granate y ciruela, morado arriba en el centro y una única luz azul eléctrica:
+- **El oscuro: la misma sala en penumbra** (referencia en "Arte del encuentro"; paleta `--palette-night`, `plum`, `wine`, `violet`, `beam`, `beam-mid`, `ember-light`). Casi negro con tinte granate y ciruela, morado arriba en el centro y una única luz azul eléctrica:
   - **Fondo:** ciruela, morado arriba y casi negro abajo y en los bordes (viñeteado).
   - **Escena:** columnas, espiral y cuencos en silueta, con **todos sus cantos de luz en azul** (`--color-column-highlight`); el mismo azul ilumina el suelo, el camino y la bruma de la base. La bruma es morada.
   - **Piedra** (tiles, botones, cabecera): velo claro muy sutil con el filo de luz en azul. **Botón principal** e interruptor encendido, en el azul de la luz (texto claro, ≥ 4,5:1).
   - **Texto** hueso claro. **Símbolos y pictogramas** siguen siendo siluetas casi negras con su brasa, como en el juego, con un **filo de luz** de medio píxel, el de la arista de las tiles a la mitad de intensidad (`--color-symbol-edge`, de `--bevel-light`: una línea clara sobre oscuro parece más gruesa en algo pequeño; trazo de 1 px pintado detrás del relleno) que los separa del fondo. **Sólidos de las estatuas:** el mismo granate con más luz, como si le diera el haz; la cara en sombra sigue oscura. **Cobre** de lo activo y del foco, en su tono claro, que destaca más sobre lo oscuro.
   - **Polvo de nieve → brasas** cálidas flotando.
-  - La esfera sigue siendo, de momento, un globo de luz (azul): ver "Pendiente".
+  - La esfera es un globo de luz azul.
 - **Pie de página:** una sola frase normal, "Con ♥, unvoid [GitHub] · Inspirado en Verity Simulator" (un único texto traducido con marcadores para el corazón, el icono y el enlace). El corazón es de dibujo propio, en el granate de las estatuas (los lectores de pantalla leen "cariño"); el icono de GitHub enlaza al repositorio, y el crédito al original lleva su autor (EggAllocationService) en el tooltip. Sustituye al icono de GitHub de la cabecera, que así tiene sitio para el control de tema en móvil. Sin `VITE_REPO_URL`, sin icono.
 - **Tooltips propios** (`Tooltip`), no el `title` nativo, que tarda y no se puede estilar: placa opaca con su canto sobre el elemento, al instante al pasar el ratón o con el foco de teclado, enlazada con `aria-describedby`. Solo texto, nada interactivo dentro.
 - **Símbolos 2D:** forma rellena casi negra con degradado radial cobre en el centro (brasa), contenido: se intuye, no deslumbra (centro al 75 %, radio 21 de 100).
@@ -152,14 +154,6 @@ Miles de motas diminutas que flotan en la sala, como en el arte del encuentro: d
 - **Rendimiento:** como mucho 30 fotogramas por segundo, densidad de píxeles limitada (1,5), menos motas en pantallas estrechas (`compactCount`) y parado con la pestaña oculta. Con `prefers-reduced-motion`, una imagen quieta.
 - **Parámetros para ajustar a ojo** en `DUST`: cantidad, tamaños, motas grandes y cálidas, pesos del reparto, tamaño de los jirones, viento, giro y parpadeo.
 - **Ajuste del jugador:** "Polvo de nieve" en el panel de ajustes (activado por defecto), guardado con el resto. Es una preferencia visual: no depende de ninguna funcionalidad de la versión y siempre aparece, también en el manual.
-
-## Pendiente
-
-- **Modo oscuro, fase 2: la luz de la sala.** Colores, control y piedra ya están; falta el dibujo propio de la escena en penumbra (misma referencia, de Christian Chojnacki para la raid, en [ArtStation](https://cdna.artstation.com/p/assets/images/images/076/967/522/large/christian-chojnacki-cchojnacki-finalshape-raid-22-a.jpg?1718233217); solo como inspiración):
-  - **La esfera:** en lugar del globo de luz, un cuerpo oscuro y opaco del que sale, por abajo, un haz de luz azul (`#BAD2F2` en lo más brillante, `#4364C6` en los medios) que baja por dentro de la espiral y la ilumina.
-  - **Suelo:** reflejos azules, como cáusticas de agua, sobre todo en el camino y alrededor de la base (`#303C80`).
-  - **Detalles:** destellos horizontales de lente a la altura media.
-
 ## Pictogramas de caballero y ogro
 
 Dibujos propios (`KnightIcon`, `OgreIcon`), inspirados en las proporciones y los rasgos de los enemigos del juego, sin calcar ningún arte. En tinta de silueta (`--color-silhouette`) con ojos de brasa (`--color-ember`), como los símbolos 2D; solo curvas.

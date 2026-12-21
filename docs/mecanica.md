@@ -37,7 +37,7 @@ Los símbolos 2D son las siluetas (proyecciones ortogonales) del sólido. El jue
 
 - **Callouts interiores:** los tres símbolos distintos, en un orden (6 permutaciones).
 - **Estatuas:** tres, cada una con una forma 3D.
-- **Caballeros:** tres enemigos. Al matarlos sueltan un símbolo: izquierdo → Círculo, central → Triángulo, derecho → Cuadrado (`KNIGHT_DROPS`). El original fija este reparto en su código; no está confirmado que el juego lo haga igual, aunque no afecta a las reglas ni al solucionador.
+- **Caballeros:** tres enemigos. Al matarlos sueltan un símbolo: izquierdo → Círculo, central → Triángulo, derecho → Cuadrado (`KNIGHT_DROPS`). Es el mismo reparto que usa el simulador original; no está confirmado que el juego lo haga igual, aunque no afecta a las reglas ni al solucionador.
 - **Rondas de símbolos** (sin confirmar en el juego): los símbolos salen por rondas. Al matar a los tres caballeros salen tres símbolos, y no vuelven a salir hasta matar a más caballeros. Un intercambio gasta dos, así que queda uno suelto: puede servir para empezar el siguiente intercambio (si no desaparece antes), pero el segundo símbolo tiene que salir de otra ronda. Para que vuelvan a salir caballeros hay que matar antes a un ogro. El simulador lo modela con el ajuste *Realistic Symbol Drops*.
 
 ## Intercambio
@@ -65,7 +65,7 @@ Como siempre hay dos de cada símbolo, en Challenge Mode hay **exactamente dos s
 - **A:** izquierda = pura del callout derecho, centro = pura del callout izquierdo, derecha = pura del callout central.
 - **B:** izquierda = pura del callout central, centro = pura del callout derecho, derecha = pura del callout izquierdo.
 
-Se aceptan ambas. El original solo muestra la A en las pistas.
+Se aceptan ambas.
 
 ### Quién puede salir
 
@@ -133,5 +133,5 @@ Resultados del solucionador sobre los 36 escenarios que cumplen las tres reglas:
 | Alguna mixta | 2 | 3 (A y B igual de cerca) | 18 |
 | Alguna mixta | 2 | 2 (solo por una de las dos soluciones) | 12 |
 
-- En modo normal coincide con la regla fija del original (3 si todas empiezan puras, 2 si no).
-- En Challenge Mode, en 6 escenarios la solución B es más corta que la A: las pistas del original, que solo muestran la A, piden un intercambio de más.
+- En modo normal el mínimo solo depende de si las tres estatuas empiezan puras: 3 si lo son, 2 si no.
+- En Challenge Mode, en 6 escenarios la solución B es más corta que la A.
