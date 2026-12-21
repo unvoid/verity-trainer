@@ -9,7 +9,10 @@ Herramienta para practicar los intercambios de símbolos de **Verity**, el cuart
 
 **Web:** https://veritytrainer.vercel.app/
 
-![Verity Trainer: callouts de la sala interior, estatuas de la sala de disección y símbolos de los caballeros](docs/images/screenshot.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark-es.jpg">
+  <img alt="Verity Trainer: callouts de la sala interior, estatuas de la sala de disección y símbolos de los caballeros" src="docs/images/screenshot-light-es.jpg">
+</picture>
 
 ## Funcionalidades
 
@@ -18,9 +21,12 @@ Herramienta para practicar los intercambios de símbolos de **Verity**, el cuart
 - **Toca o arrastra** los símbolos hasta las estatuas; también se puede jugar con teclado.
 - **Solución más corta:** una búsqueda en anchura calcula el mínimo de intercambios y muestra la secuencia óptima al terminar.
 - **Pistas:** símbolos de cada estatua, choques con su callout, estatuas válidas y mínimo pendiente.
+- **Modo desafío:** además, cada estatua debe acabar como una forma pura (esfera, cubo o pirámide).
+- **Símbolos por rondas:** derrota a los caballeros para conseguir sus símbolos, que caducan si no los usas; después, derrota a los ogros para que vuelvan los caballeros.
+- **La sala de Verity de fondo**, con niebla y polvo de nieve opcional.
+- **Tema claro y oscuro.**
 - **Manual de uso** integrado en la web.
 - **Español e inglés.**
-- El modo desafío y los símbolos por rondas están implementados tras interruptores de funcionalidades.
 
 ## Instalación
 
@@ -52,8 +58,8 @@ Se activan o desactivan al compilar con variables de entorno. La configuración 
 
 ```sh
 VITE_FEATURE_HINTS=true
-VITE_FEATURE_CHALLENGE_MODE=false
-VITE_FEATURE_SYMBOL_ROUNDS=false
+VITE_FEATURE_CHALLENGE_MODE=true
+VITE_FEATURE_SYMBOL_ROUNDS=true
 VITE_SITE_URL=https://veritytrainer.vercel.app
 VITE_REPO_URL=https://github.com/unvoid/verity-trainer
 ```
@@ -64,7 +70,7 @@ Una funcionalidad desactivada no aparece en la interfaz y se muestra como "Próx
 
 - [Svelte 5](https://svelte.dev/) + TypeScript, con [Vite](https://vite.dev/)
 - [Vitest](https://vitest.dev/) para la lógica del dominio, los stores y el i18n
-- Formas dibujadas en SVG, sin librerías 3D ni de interfaz
+- Formas y escena dibujadas en SVG, polvo de nieve en un canvas 2D; sin librerías 3D ni de interfaz
 - [Montserrat](https://fonts.google.com/specimen/Montserrat) (SIL Open Font License), alojada con el proyecto mediante `@fontsource-variable/montserrat`
 - Web estática: basta con publicar el contenido de `dist/`
 

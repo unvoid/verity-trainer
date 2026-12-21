@@ -9,7 +9,10 @@ A practice tool for the symbol swaps of **Verity**, the fourth encounter of the 
 
 **Live:** https://veritytrainer.vercel.app/
 
-![Verity Trainer: inside room callouts, dissection room statues and knight symbols](docs/images/screenshot.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark-en.jpg">
+  <img alt="Verity Trainer: inside room callouts, dissection room statues and knight symbols" src="docs/images/screenshot-light-en.jpg">
+</picture>
 
 ## Features
 
@@ -18,9 +21,12 @@ A practice tool for the symbol swaps of **Verity**, the fourth encounter of the 
 - **Tap or drag** symbols onto statues; fully usable with the keyboard.
 - **Shortest solution:** a breadth-first search computes the minimum number of swaps and shows the optimal sequence when you finish.
 - **Hints:** each statue's symbols, clashes with its callout, valid targets and the remaining minimum.
+- **Challenge Mode:** each statue must also end up as a pure shape (sphere, cube or pyramid).
+- **Symbol rounds:** defeat the knights to get their symbols, which expire if unused; then defeat the ogres to bring the knights back.
+- **The Verity room as a backdrop**, with mist and optional snow dust.
+- **Light and dark themes.**
 - **Usage guide** built into the app.
 - **English and Spanish.**
-- Challenge Mode and timed symbol rounds are implemented behind feature flags.
 
 ## Getting started
 
@@ -52,8 +58,8 @@ Features can be enabled or disabled at build time through environment variables.
 
 ```sh
 VITE_FEATURE_HINTS=true
-VITE_FEATURE_CHALLENGE_MODE=false
-VITE_FEATURE_SYMBOL_ROUNDS=false
+VITE_FEATURE_CHALLENGE_MODE=true
+VITE_FEATURE_SYMBOL_ROUNDS=true
 VITE_SITE_URL=https://veritytrainer.vercel.app
 VITE_REPO_URL=https://github.com/unvoid/verity-trainer
 ```
@@ -64,7 +70,7 @@ A disabled feature is hidden from the interface and listed as "coming soon" in t
 
 - [Svelte 5](https://svelte.dev/) + TypeScript, built with [Vite](https://vite.dev/)
 - [Vitest](https://vitest.dev/) for the domain logic, stores and i18n
-- Shapes drawn as SVG; no 3D or UI libraries
+- Shapes and scene drawn as SVG, snow dust on a 2D canvas; no 3D or UI libraries
 - [Montserrat](https://fonts.google.com/specimen/Montserrat) (SIL Open Font License), self-hosted through `@fontsource-variable/montserrat`
 - Static site: deploy the contents of `dist/` to any static host
 
@@ -73,12 +79,13 @@ A disabled feature is hidden from the interface and listed as "coming soon" in t
 ```
 src/
   lib/
+    actions/      # Svelte actions (symbol dragging)
     domain/       # Encounter rules, swaps, solver and scenarios (pure TypeScript)
-    stores/       # Game, setup, settings, drag and toast state
+    stores/       # Game, setup, settings, theme, drag and toast state
     components/   # Svelte components
     i18n/         # English and Spanish texts
     theme/        # Design tokens and base styles
-    visual/       # Shared SVG geometry (symbols, loader, scene, tiles, mist)
+    visual/       # Shared geometry (loader, scene, tiles, mist, snow dust)
 tests/            # Vitest suites
 docs/             # Design and mechanics documentation (Spanish)
 ```
