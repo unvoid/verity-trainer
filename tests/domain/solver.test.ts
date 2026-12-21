@@ -132,7 +132,7 @@ describe('solve', () => {
 })
 
 describe('normal mode minimum', () => {
-  it('matches the original simulator rule: 3 if all statues start pure, 2 otherwise', () => {
+  it('is 3 if all statues start pure, 2 otherwise', () => {
     for (const scenario of scenarios) {
       const allPure = SLOTS.every((slot) => isPure(scenario.statues[slot]))
       expect(minimumSwaps(scenario, 'normal')).toBe(allPure ? 3 : 2)
